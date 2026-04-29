@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/styles.css">
+    <title>Pingüino</title>
+</head>
+<body>
+
+    <nav class="nav">
+        <p class="nav__logo">Pingüino</p>
+
+        <button class="btn btn--peligro" id="btLogOut">Cerra Sesión</button>
+    </nav>
+
+    <div class="contenedor-dashboard">
+        
+
+    <h1 class="dashboard__saludo">Hola, <span id="nombreUser">USUARIO</span></h1>
+
+    <h2 class="dashboard__datos">Gastado <span id="nombreCategoria">este mes</span> <span id="totalMes"></span></h2>
+
+    <h3 class="nav__logo">Categorías</h3>
+    
+    <div class="cat-container" id="categoriaBts">
+    </div>
+
+    <div>
+        <ul class="category-list" id="gastosPorCategoria"> 
+        </ul>
+    </div>
+
+    <div class="filter-bar">
+        <h3 class="dashboard__datos">Encuentra tus gastos según su mes</h3>
+        <input type="month" id="filtro" class="filter-bar__input">
+        <button type="button" id="btFiltro" class="btn btn--primario">Buscar</button>
+    </div>
+
+
+    <div class="suma-card" id="contenedorLista" style="display: none">
+        <ul class="expenses-list" id="ultimosGastos">
+        </ul>
+    </div>
+
+    <a href="gastos.html" class="btn btn--primario">Registrar gasto</a>
+    
+    </div>
+    
+    
+
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+    
+</body>
+</html>

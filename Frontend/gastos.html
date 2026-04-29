@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/styles.css">
+    <title>Gastos</title>
+</head>
+<body>
+
+    <nav class="nav">
+        <p class="nav__logo">Pingüino</p>
+
+        <button class="btn btn--peligro" id="btLogOut">Cerra Sesión</button>
+    </nav>
+
+    <div class="contenedor-gastos">
+        <h1 class="nav__logo contenedor-gastos__logo">Registrar Gastos</h1>
+        <form class="expense-form">
+            <div class="expense-form__catSel">
+                <label for="categoriasSel">Categorías</label>
+                <select class="expense-form__select" name="categorias" id="categoriasSel"></select>
+                <button class="btn btn--secundario" type="button" id="btNuevaCategoria">Nueva categoría</button>
+            </div>
+            <div id="formularioCategoria" style="display: none;">
+        
+                <label class="form__label" for="nombreCat">Nombra tu categoría</label>
+                <input class="form__input" type="text" id="nombreCat">
+                <button class="btn btn--exito" type="button" id="crearCat">Crear categoría</button>
+        
+            </div>
+            <p id="respuestaNuevaCategoria"></p>
+            <label class="form__label" for="descripcion">Descripción</label>
+            <input class="form__input" type="text" id="descripcion" placeholder="Describe el gasto">
+            <label class="form__label" for="montoId">Monto</label>
+            <input class="form__input" type="number" id="montoId" placeholder="Monto">
+            <label class="form__label" for="fecha">Fecha</label>
+            <input class="form__input" type="date" id="fecha">
+            <button class="btn btn--registrar btn--exito" type="button" id="btRegistrar">Registrar Gasto</button>
+        </form>
+        <!-- listado de gastos  -->
+        <div class="suma-card" id="contenedorLista" style="display: none">
+            <h3 id="respuestaCrearGasto"></h3>
+            <h3 class="respuesta-gastos"><span id="totalMes"></span></h3>
+            <ul class="expenses-list" id="listaGastos">
+            </ul>
+        </div>
+        <div class="busqueda-bar" id="buscadorGastoTex">
+            <label for="textoGasto">Buscador</label>
+            <input type="text" id="textoGasto" class="form__input" placeholder="Palabra clave"> 
+            <button class="btn btn--primario" type="button" id="btBuscarGasto">Buscar gasto</button>
+        </div>
+        <div class="filtro-bar" id="filtroSeccion">
+            <label for="">Filtro por mes</label>
+            <input class="expense-form__select" type="month" id="filtroMes">
+            <button class="btn btn--primario" type="button" id="btFiltroMes">Buscar</button>
+        </div>
+        <a class="btn btn--primario" href="dashboard.html">Volver al Dashboard</a>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/gastos.js"></script>
+</body>
+</html>

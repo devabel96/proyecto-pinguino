@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/styles.css">
+    <title>Pinguino</title>
+</head>
+<body>
+    <div class="auth-container">
+
+        <h1 class="auth__logo">Pingüino</h1>
+    
+    <form class="form--auth">
+        <label class="form__label">Usuario<input class="form__input" type="email" placeholder="email" id="email"></label>
+        <label class="form__label">Password<input class="form__input" type="password" placeholder="Contraseña" id="password"></label>
+        <button class="btn btn--primario" type="button" onclick="handleLogin()">Iniciar sesión</button>
+    </form>
+
+    <p class="form__txt-registro">¿No tienes cuenta? <a href="register.html" class="auth-link">Regístrate aquí</a></p>
+    
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/login.js"></script>
+</body>
+</html>

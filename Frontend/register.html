@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/styles.css">
+    <title>Pinguino-Register</title>
+</head>
+<body>
+    <div class="auth-container">
+        <h1>Crea tu cuenta.</h1>
+        <form class="form--auth">
+            <label class="form__label">Nombre<input class="form__input" type="text" placeholder="Nombre" id="nombreRegistro"></label>
+            <label class="form__label">Correo<input class="form__input" type="email" placeholder="email" id="emailRegistro"></label>
+            <label class="form__label">Password<input class="form__input" type="password" placeholder="Contraseña" id="passRegistro"></label>
+            <button type="button" class="btn btn--exito btn--registrar" onclick="handleRegister()">Registrarse</button>
+        </form>
+        <p>¿Ya tienes cuenta? <a href="login.html" class="auth-link">Inicia sesión aquí</a></p>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/register.js"></script>
+</body>
+</html>
