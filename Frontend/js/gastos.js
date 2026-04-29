@@ -33,19 +33,30 @@ document.addEventListener("DOMContentLoaded", async function() {
 
     async function registrarGasto() {
         let descripcion =  document.getElementById("descripcion").value;
-        let monto = document.getElementById("montoId").value;
+        let monto = parseFloat(document.getElementById("montoId").value);
+
+        if (monto < 0) {
+            alert("⚠️ El monto no puede ser negativo");
+            return;
+        }
+
+        if (isNaN(monto)) {
+            alert("⚠️ Introduce un número válido");
+            return;
+        }
+
 
         let fechaInput = document.getElementById("fecha").value;
         let horaActual = new Date().toTimeString().slice(0, 8);
-        let fecha = fechaInput + "T" + horaActual;
+        let fecha = fechaInput + "T" + horaActual; 
 
         let categoria = document.getElementById("categoriasSel").value;
 
-        let montoValor = parseFloat(monto);
+        
         let categoriaNum = parseInt(categoria);
 
-        // validamos que los campos no estenvacíos
-        if (!descripcion || !montoValor || !fechaInput || !categoria) {
+        // validamos que los campos no esten vacíos
+        if (!descripcion.trim() || !fechaInput || !categoria) {
             alert("⚠️ Rellena todos los campos");
             return
         }
@@ -53,7 +64,7 @@ document.addEventListener("DOMContentLoaded", async function() {
        // const respuestaCrearGasto = document.getElementById("respuestaCrearGasto");
 
        try {
-            const nuevoGasto = await crearGasto(descripcion, montoValor, fecha, {idCategoria: categoriaNum })
+            const nuevoGasto = await crearGasto(descripcion, monto, fecha, {idCategoria: categoriaNum })
 
             document.getElementById("descripcion").value = "";
             document.getElementById("montoId").value = "";
@@ -81,8 +92,14 @@ document.addEventListener("DOMContentLoaded", async function() {
             return;
         }
 
-        document.getElementById("textoGasto").value = "";
         const resultado = await buscadorTexto(textoGasto);
+
+        if (!resultado || resultado.length === 0 ) {
+            alert("⚠️ No se encontraron gastos con ese criterio.");
+            return;
+        }
+
+        document.getElementById("textoGasto").value = "";
         
         pintarGastos(resultado);
     }
@@ -152,7 +169,7 @@ document.addEventListener("DOMContentLoaded", async function() {
             botonEditar.textContent = "Editar";
             botonEditar.classList.add("btn", "btn--editar", "btn--lista");
 
-            lista.textContent = gasto.descripcion + " | " + gasto.monto + " | " + new Date(gasto.fecha).toLocaleString("es-ES");
+            lista.textContent = gasto.descripcion + " | " + gasto.monto + " € | " + new Date(gasto.fecha).toLocaleString("es-ES");
 
             lista.appendChild(botonEliminar);
             lista.appendChild(botonEditar);
@@ -161,6 +178,13 @@ document.addEventListener("DOMContentLoaded", async function() {
 
             // para eliminar el gasto
             botonEliminar.addEventListener("click", () => {
+
+                const confirmacion = confirm("¿Seguro que quieres eliminar este gasto?");
+
+                if (!confirmacion) {
+                    return;
+                }
+
                 try {
                     eliminarGasto(gasto.idGasto);
                     lista.remove();
@@ -176,7 +200,8 @@ document.addEventListener("DOMContentLoaded", async function() {
                     }, 3000); 
 
                 } catch(e) {
-                    throw "No se pudo eliminar";
+                    alert("No se pudo eliminar");
+                    console.error(e);
                 }
                 
              })

@@ -8,11 +8,11 @@
 </head>
 <body>
     <div class="auth-container">
-        <h1>Crea tu cuenta.</h1>
-        <form class="form--auth">
-            <label class="form__label">Nombre<input class="form__input" type="text" placeholder="Nombre" id="nombreRegistro"></label>
-            <label class="form__label">Correo<input class="form__input" type="email" placeholder="email" id="emailRegistro"></label>
-            <label class="form__label">Password<input class="form__input" type="password" placeholder="Contraseña" id="passRegistro"></label>
+        <h1 class="auth__title">Crea tu cuenta.</h1>
+        <form class="form--auth" autocomplete="off">
+            <label class="form__label">Nombre<input autocomplete="off" class="form__input" type="text" placeholder="Nombre" id="nombreRegistro"></label>
+            <label class="form__label">Correo<input autocomplete="off" class="form__input" type="email" placeholder="email" id="emailRegistro"></label>
+            <label class="form__label">Password<input autocomplete="new-password" class="form__input" type="password" placeholder="Contraseña" id="passRegistro"></label>
             <button type="button" class="btn btn--exito btn--registrar" onclick="handleRegister()">Registrarse</button>
         </form>
         <p>¿Ya tienes cuenta? <a href="login.html" class="auth-link">Inicia sesión aquí</a></p>
